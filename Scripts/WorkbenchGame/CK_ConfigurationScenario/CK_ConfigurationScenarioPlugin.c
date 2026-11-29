@@ -1659,7 +1659,11 @@ class CK_ConfigurationScenarioPlugin : WorkbenchPlugin
 	{
 		loadouts.Clear();
 		loadouts.Insert(new CK_ConfigurationScenarioLoadout(DEFAULT_LOADOUT_PLACE_DARMES, "Treillis BME, Glock 17 (3 chargeurs), radio, SICS, télémètre Vector", GetPlaceDarmesCode()));
-		loadouts.Insert(new CK_ConfigurationScenarioLoadout(DEFAULT_LOADOUT_RECRUE, "FAMAS (8 chargeurs), Glock 17, gilet AVS, casque Ops-Core, radio, SICS", GetRecrueCode()));
+
+		//--- Start of the "Recrue" codes of the previous versions of the plugin: replaced by the current one when the plugin runs again
+		CK_ConfigurationScenarioLoadout recrue = new CK_ConfigurationScenarioLoadout(DEFAULT_LOADOUT_RECRUE, "FAMAS (8 chargeurs), Glock 17, gilet AVS, casque Ops-Core, radio, SICS", GetRecrueCode());
+		recrue.m_aOldHeaders.Insert("CKL1:{%22version%22:1,%22name%22:%22Recrue%22,%22scenario%22:%22Base Entraînement%22,%22date%22:%2211/11/2026 01:17%22,");
+		loadouts.Insert(recrue);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1677,14 +1681,14 @@ class CK_ConfigurationScenarioPlugin : WorkbenchPlugin
 	//! "Recrue"
 	static string GetRecrueCode()
 	{
-		string code = "CKL1:{%22version%22:1,%22name%22:%22Recrue%22,%22scenario%22:%22Base Entraînement%22,%22date%22:%2211/11/2026 01:17%22,%22faction%22:%22US%22,%22data%22:%22{%5C%22faction%5C%22:%5C%22US%5C%22,%5C%22arsenalLoadout%5C%22:{%5C%22prefab%5C%22:%5C%2226A9756790131354%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22EquipedWeaponStorageComponent:520EA1D2DB118C70%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%2274F848077D67904A%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_WeaponAttachmentsStorageComponent:51F080D5CE45A1A2%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%2208286DDBB1F33FF1%5C%22},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%22E52C9791E1554A5F%5C%22}}}]}}},{%5C%22id%5C%22:%5C%22SCR_EquipmentStorageComponent:56B49DA9722B635D%5C%22,%5C%22slots%5C%22:{%5C%221%5C%22:{%5C%22prefab%5C%22:%5C";
-		code += "%2278ED4FEF62BBA728%5C%22}}},{%5C%22id%5C%22:%5C%22SCR_CharacterInventoryStorageComponent:520EA1D2DB118DAC%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%226AC0597EBA417C43%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22RHS_HelmetNodeStorageComponent:5DB13C5777E6E695%5C%22,%5C%22slots%5C%22:{%5C%225%5C%22:{%5C%22prefab%5C%22:%5C%222162B5F1B9F5F6BB%5C%22}}}]},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%223BA4B7BE6538D6E6%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22ClothNodeStorageComponent:5222CB01D5B9A306%5C%22,%5C%22slots%5C%22:{%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%22D5982F3150A75A97%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:658A2C52FF987D55%5C%22,%5C%22slots%5C%22:{}}]}}}]},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%22CF8699074C8FAE04%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_ArmorVestStorageComponent:697F5ADB5D0";
-		code += "D37AA%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%2212630DE6380559FE%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%2258BE0FBCD10DB165%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%22C861D87A7F00D896%5C%22},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%227721B26F70C1BCDE%5C%22},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%221A7333876077FCF0%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:697CF622FFAE70CE%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22}}}]},%5C%229%5C%22:{%5C%22prefab%5C%22:%5C%222518FCA33DD1BEA6%5C%22},%5C%2213%5C%22:{%5C%22prefab%5C%22:%5C%22A243C5E2B58E4AA0%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:697E4650FD44EE2A%5C%22,%5C%";
-		code += "22slots%5C%22:{}}]},%5C%2214%5C%22:{%5C%22prefab%5C%22:%5C%22140F46DF06586070%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:6A3A0176D88DF248%5C%22,%5C%22slots%5C%22:{%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%229DB69176CEF0EE97%5C%22}}}]},%5C%2219%5C%22:{%5C%22prefab%5C%22:%5C%229FF96CE108DDA22B%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:697CF639B780F502%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22}}}]},%5C%2220%5C%22:{%5C%22prefab%5C%22:%5C%229FF96CE108DDA22B%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:697CF639B780F502%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22}}}]},%5C%2242";
-		code += "%5C%22:{%5C%22prefab%5C%22:%5C%22968A2E9871419162%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:697F3B6A10BD9A49%5C%22,%5C%22slots%5C%22:{}}]}}}]},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%224221022703A2852D%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:5222CB01D5B9A306%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22D69684663E89D6EA%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%2261D4F80E49BF9B12%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%2285427A0E24357BE6%5C%22},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%226E35D94130954509%5C%22}}}]},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%2298388F9E1E801A42%5C%22},%5C%229%5C%22:{%5C%22prefab%5C%22:%5C%227EDD40FF83EDA44F%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22ClothNodeStorageComponent:65CD429CD4A3549B%5C%22,%5C%22slots%5C%22:{%5C%224%5C%22:{%5C%22pr";
-		code += "efab%5C%22:%5C%2228480419FE4C4063%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:65CD429B184CE5AA%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22C81DBB62917BCE20%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_WeaponAttachmentsStorageComponent:51F080D5CE45A1A2%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%223C9D22848B84856E%5C%22}}}]}}}]},%5C%225%5C%22:{%5C%22prefab%5C%22:%5C%227591612DB8B27A5D%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:65E71517FCDC40DB%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%223C9D22848B84856E%5C%22}}}]},%5C%226%5C%22:{%5C%22prefab%5C%22:%5C%227591612DB8B27A5D%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:65E71517FCDC40DB%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%223C9D22848B84856E%5C";
-		code += "%22}}}]},%5C%2211%5C%22:{%5C%22prefab%5C%22:%5C%22F0DBA15DD3CEE5A6%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_PouchStorageComponent:697CF62538A99DF1%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%22D70216B1B2889129%5C%22},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22}}}]},%5C%2212%5C%22:{%5C%22prefab%5C%22:%5C%22240ADA340097707B%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_EquipmentStorageComponent:697414F4E6769F13%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22C9A4E563205BAC75%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:65CC0BEE0F3F0545%5C%22,%5C%22slots%5C%22:{}}]}}},{%5C%22id%5C%22:";
-		code += "%5C%22GRS_PouchStorageComponent:6970D6BE302BB3D9%5C%22,%5C%22slots%5C%22:{}}]}}}]},%5C%2213%5C%22:{%5C%22prefab%5C%22:%5C%22D38F6F82BF7F83B8%5C%22}}}],%5C%22loadoutLabels%5C%22:[122,46,70,2,11],%5C%22activeWeaponIdx%5C%22:0}}%22}";
+		string code = "CKL1:{%22version%22:1,%22name%22:%22Recrue%22,%22scenario%22:%22Opération CK%22,%22date%22:%2227/11/2026 02:36%22,%22faction%22:%22US%22,%22data%22:%22{%5C%22faction%5C%22:%5C%22US%5C%22,%5C%22arsenalLoadout%5C%22:{%5C%22prefab%5C%22:%5C%2226A9756790131354%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_EquipmentStorageComponent:56B49DA9722B635D%5C%22,%5C%22slots%5C%22:{%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%2278ED4FEF62BBA728%5C%22}}},{%5C%22id%5C%22:%5C%22EquipedWeaponStorageComponent:520EA1D2DB118C70%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%2274F848077D67904A%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_WeaponAttachmentsStorageComponent:51F080D5CE45A1A2%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%2208286DDBB1F33FF1%5C%22},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%22E52C97";
+		code += "91E1554A5F%5C%22}}}]}}},{%5C%22id%5C%22:%5C%22SCR_CharacterInventoryStorageComponent:520EA1D2DB118DAC%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%226AC0597EBA417C43%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22RHS_HelmetNodeStorageComponent:5DB13C5777E6E695%5C%22,%5C%22slots%5C%22:{%5C%225%5C%22:{%5C%22prefab%5C%22:%5C%222162B5F1B9F5F6BB%5C%22}}}]},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%223BA4B7BE6538D6E6%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22ClothNodeStorageComponent:5222CB01D5B9A306%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22B48D766A50BE8AEC%5C%22},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%22D5982F3150A75A97%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:658A2C52FF987D55%5C%22,%5C%22slots%5C%22:{}}]}}}]},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%22CF8699074C8FAE04%5C%22,%5C%22storages%5C%22:[{%5C";
+		code += "%22id%5C%22:%5C%22GRS_ArmorVestStorageComponent:697F5ADB5D0D37AA%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%2212630DE6380559FE%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%2258BE0FBCD10DB165%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%22C861D87A7F00D896%5C%22},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%227721B26F70C1BCDE%5C%22},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%221A7333876077FCF0%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:697CF622FFAE70CE%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22}}}]},%5C%227%5C%22:{%5C%22prefab%5C%22:%5C%2202A6CD2C18934A1A%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:69264DD52F3DD7C1%5C%22,%5C%22slots%5C%22:{";
+		code += "%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%223AAE94CE6ADC37E5%5C%22}}}]},%5C%229%5C%22:{%5C%22prefab%5C%22:%5C%222518FCA33DD1BEA6%5C%22},%5C%2213%5C%22:{%5C%22prefab%5C%22:%5C%22A243C5E2B58E4AA0%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:697E4650FD44EE2A%5C%22,%5C%22slots%5C%22:{}}]},%5C%2214%5C%22:{%5C%22prefab%5C%22:%5C%22140F46DF06586070%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:6A3A0176D88DF248%5C%22,%5C%22slots%5C%22:{%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%229DB69176CEF0EE97%5C%22}}}]},%5C%2219%5C%22:{%5C%22prefab%5C%22:%5C%229FF96CE108DDA22B%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:697CF639B780F502%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22}}}]},%5C%2220%5C%22";
+		code += ":{%5C%22prefab%5C%22:%5C%229FF96CE108DDA22B%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:697CF639B780F502%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%225523186F55EF616A%5C%22}}}]},%5C%2242%5C%22:{%5C%22prefab%5C%22:%5C%228F61C996FF82A8A9%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:697E466B71E10171%5C%22,%5C%22slots%5C%22:{}}]}}}]},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%224221022703A2852D%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:5222CB01D5B9A306%5C%22,%5C%22slots%5C%22:{%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%2261D4F80E49BF9B12%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%2285427A0E24357BE6%5C%22},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%226E35D94130954509%5C%22}}}]},%5C%224%5C%22:{%5C%2";
+		code += "2prefab%5C%22:%5C%2298388F9E1E801A42%5C%22},%5C%229%5C%22:{%5C%22prefab%5C%22:%5C%227EDD40FF83EDA44F%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22ClothNodeStorageComponent:65CD429CD4A3549B%5C%22,%5C%22slots%5C%22:{%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%2228480419FE4C4063%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:65CD429B184CE5AA%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22C81DBB62917BCE20%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_WeaponAttachmentsStorageComponent:51F080D5CE45A1A2%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%223C9D22848B84856E%5C%22}}}]}}}]},%5C%225%5C%22:{%5C%22prefab%5C%22:%5C%227591612DB8B27A5D%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:65E71517FCDC40DB%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%223C9D22848B84856E%5C%22}}";
+		code += "}]},%5C%226%5C%22:{%5C%22prefab%5C%22:%5C%227591612DB8B27A5D%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_EquipmentStorageComponent:65E71517FCDC40DB%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%223C9D22848B84856E%5C%22}}}]},%5C%2211%5C%22:{%5C%22prefab%5C%22:%5C%22F0DBA15DD3CEE5A6%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22GRS_PouchStorageComponent:697CF62538A99DF1%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22},%5C%221%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22},%5C%222%5C%22:{%5C%22prefab%5C%22:%5C%22D70216B1B2889129%5C%22},%5C%223%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22},%5C%224%5C%22:{%5C%22prefab%5C%22:%5C%22A81F501D3EF6F38E%5C%22}}}]},%5C%2212%5C%22:{%5C%22prefab%5C%22:%5C%22240ADA340097707B%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_EquipmentStorageComponent:697414F4E67";
+		code += "69F13%5C%22,%5C%22slots%5C%22:{%5C%220%5C%22:{%5C%22prefab%5C%22:%5C%22C9A4E563205BAC75%5C%22,%5C%22storages%5C%22:[{%5C%22id%5C%22:%5C%22SCR_UniversalInventoryStorageComponent:65CC0BEE0F3F0545%5C%22,%5C%22slots%5C%22:{}}]}}},{%5C%22id%5C%22:%5C%22GRS_PouchStorageComponent:6970D6BE302BB3D9%5C%22,%5C%22slots%5C%22:{}}]}}}]},%5C%2213%5C%22:{%5C%22prefab%5C%22:%5C%22D38F6F82BF7F83B8%5C%22}}}],%5C%22loadoutLabels%5C%22:[122,46,70,2,11],%5C%22activeWeaponIdx%5C%22:0}}%22}";
 		return code;
 	}
 
@@ -1782,18 +1786,14 @@ class CK_ConfigurationScenarioPlugin : WorkbenchPlugin
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Code of a default loadout written by an older version of the plugin (same name, date and scenario at the start of the
-	//! code, other equipment) replaced by the current one. A code exported again by the scenario maker is kept (other date).
+	//! Code of a default loadout written by an older version of the plugin replaced by the current one
+	//! (see CK_ConfigurationScenarioLoadout.IsDefaultCode). A code exported again by the scenario maker is kept.
 	//! \return true when the code was replaced
 	static bool UpdateDefaultLoadoutCode(notnull BaseContainer loadout, notnull CK_ConfigurationScenarioLoadout defaultLoadout)
 	{
 		string code;
 		loadout.Get("m_sLoadoutCode", code);
-		if (code == defaultLoadout.m_sCode)
-			return false;
-
-		int headerLength = defaultLoadout.m_sCode.IndexOf("%22faction%22");
-		if (headerLength <= 0 || !code.StartsWith(defaultLoadout.m_sCode.Substring(0, headerLength)))
+		if (code == defaultLoadout.m_sCode || !defaultLoadout.IsDefaultCode(code))
 			return false;
 
 		loadout.Set("m_sLoadoutCode", defaultLoadout.m_sCode);
@@ -3350,6 +3350,7 @@ class CK_ConfigurationScenarioLoadout
 	string m_sName;
 	string m_sDescription;
 	string m_sCode;
+	ref array<string> m_aOldHeaders = {};		//!< start (up to the date) of the codes of the previous versions of the plugin
 
 	//------------------------------------------------------------------------------------------------
 	void CK_ConfigurationScenarioLoadout(string name, string description, string code)
@@ -3357,6 +3358,24 @@ class CK_ConfigurationScenarioLoadout
 		m_sName = name;
 		m_sDescription = description;
 		m_sCode = code;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Code written by the plugin for this loadout, current or older version: same name, scenario and date at its start.
+	//! A code exported again by the scenario maker has another date.
+	bool IsDefaultCode(string code)
+	{
+		int headerLength = m_sCode.IndexOf("%22faction%22");
+		if (headerLength > 0 && code.StartsWith(m_sCode.Substring(0, headerLength)))
+			return true;
+
+		foreach (string header : m_aOldHeaders)
+		{
+			if (code.StartsWith(header))
+				return true;
+		}
+
+		return false;
 	}
 }
 

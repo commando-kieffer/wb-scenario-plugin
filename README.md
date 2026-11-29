@@ -86,7 +86,7 @@ Les deux premiers loadouts de la mission (faction US), à charger depuis le menu
 | Loadout | Contenu |
 |---|---|
 | Tenue place d'armes | treillis G3 BME, Glock 17 (3 chargeurs), 2 pansements, garrot, radio, SICS, boussole, montre, télémètre Vector, galon MTL |
-| Paquetage recrue | treillis G3 BME, FAMAS (viseur, silencieux, 8 chargeurs), Glock 17 (3 chargeurs), casque Ops-Core et casque audio, gilet AVS à plaques, grenade fumigène, 4 pansements, garrot, radio, SICS, boussole, pelle, couteau, montre, galon MTL |
+| Paquetage recrue | treillis G3 BME avec écusson CK, FAMAS (viseur, silencieux, 8 chargeurs), Glock 17 (3 chargeurs), casque Ops-Core et casque audio, gilet AVS à plaques avec radio, grenade fumigène, 4 pansements, garrot, SICS, boussole, pelle, dague CK, montre, galon MTL |
 
 Ce sont des codes de loadout (menu CK > Arsenal > Exporter) dans `Configs/CK/<mod>_Loadouts.conf`, champ Loadout Code. Pour en changer, collez un autre code à la place. Quand le plugin met à jour un loadout par défaut, le relancer remplace l'ancien code ; un code que vous avez collé vous-même est gardé.
 
